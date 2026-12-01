@@ -1,0 +1,221 @@
+* {
+    box-sizing: border-box;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+body {
+    background-color: #f3dca5;
+    color: #8b3a1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Controle de Telas */
+.screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 800px;
+    background: rgba(255,255,255,0.3);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+    .screen.active {
+        display: flex;
+    }
+
+/* Títulos e Botões */
+h1, h2 {
+    text-align: center;
+    text-transform: uppercase;
+}
+
+button {
+    background: #fff;
+    border: 2px solid #000;
+    padding: 15px 30px;
+    margin: 10px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    max-width: 400px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+    button:hover {
+        background: #e0e0e0;
+    }
+
+/* Configuração do Logo Geral */
+.logo-pequena {
+    max-width: 180px;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+/* Formulário de Login */
+form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 300px;
+}
+
+input {
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 2px solid #000;
+    font-size: 1.1rem;
+}
+
+/* Tela de Regras */
+.box-regras {
+    background: #fff;
+    padding: 20px;
+    border: 2px solid #000;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+    .box-regras ol {
+        margin-bottom: 20px;
+    }
+
+/* Tela de Criar Postagem */
+.frame-postagem {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    border: 2px solid #000;
+    margin: 20px 0;
+    background: #fff;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#preview-foto {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.selo-frame {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    width: 100px;
+    z-index: 3;
+}
+
+.box-mensagem {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 60%;
+    z-index: 2;
+}
+
+#input-mensagem {
+    width: 100%;
+    height: 80px;
+    background: transparent;
+    border: 2px solid #000;
+    color: yellow;
+    font-weight: bold;
+    font-size: 1.1rem;
+    padding: 10px;
+    resize: none;
+    text-shadow: 1px 1px 2px #000;
+}
+
+    #input-mensagem::placeholder {
+        color: rgba(255, 255, 0, 0.7);
+    }
+
+/* Tela do Mural */
+.grid-mural {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    width: 100%;
+    padding: 20px 0;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.post-card {
+    background: #fff;
+    border: 2px solid #000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+}
+
+    /* Classes do Mural */
+    .post-card .foto-post {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-bottom: 2px solid #000;
+    }
+
+    .post-card .logo-mural {
+        position: absolute !important;
+        bottom: 10px !important;
+        left: 10px !important;
+        width: 60px !important;
+        height: 60px !important;
+        object-fit: contain !important;
+        z-index: 10 !important;
+    }
+
+    /* ALTERAÇÃO AQUI: Box de mensagem mais largo e fonte menor */
+    .post-card .box-mensagem-mural {
+        position: absolute;
+        bottom: 10px;
+        right: 10px;
+        left: 75px; /* Em vez de width, definimos a distância da esquerda para preencher até o logo */
+        background: rgba(255,255,255,0.8); /* Fundo um pouquinho mais opaco para facilitar leitura */
+        padding: 5px;
+        font-size: 0.75rem; /* Fonte diminuída (antes era 0.85rem) */
+        color: #000;
+        font-weight: bold;
+        word-wrap: break-word;
+        border: 1px solid #000;
+    }
+
+.post-legenda {
+    font-weight: bold;
+    margin-top: 10px;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* Telas Admin e Mural */
+#tela-admin input {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 2px solid #000;
+}
+
+.btn-fixo {
+    position: sticky;
+    bottom: 0;
+}

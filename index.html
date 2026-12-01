@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>17 Anos do Dia 11</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- TELA 1: LOGIN -->
+    <div id="tela-login" class="screen active">
+        <h1>Bem Vindo à Celebração<br>dos 17 anos do Dia 11</h1>
+        <img src="assets/logo.png" alt="Logo" class="logo-pequena">
+        <form id="form-login">
+            <label>Seu nome:</label>
+            <input type="text" id="input-nome" required>
+            <label>Senha:</label>
+            <input type="password" id="input-senha" required>
+            <button type="submit">Entrar</button>
+        </form>
+    </div>
+
+    <!-- TELA 2: MENU -->
+    <div id="tela-menu" class="screen">
+        <img src="assets/logo.png" alt="Logo" class="logo-pequena">
+        <h1>Você deseja...</h1>
+        <button id="btn-nova-postagem">Fazer uma nova Postagem</button>
+        <button id="btn-ver-mural">Ver o mural de postagens</button>
+    </div>
+
+    <!-- TELA 3: REGRAS -->
+    <div id="tela-regras" class="screen">
+        <div class="box-regras">
+            <h2>Regras:</h2>
+            <ol>
+                <li>Você só pode fazer uma única postagem</li>
+                <li>Revise com cuidado, não existem opções para editar ou deletar a postagem depois que ela for confirmada</li>
+                <li>Postagens que ficarem fora das regras serão eliminadas sem aviso</li>
+            </ol>
+            <h2>Como fazer a sua postagem</h2>
+            <ol>
+                <li>Selecione uma foto do seu computador ou celular</li>
+                <li>Posicione a foto no frame de postagem</li>
+                <li>Redija uma mensagem com no máximo 120 letras/caracteres</li>
+                <li>Confirme a postagem</li>
+            </ol>
+            <p>Pronto. Você já está participando dessa celebração.</p>
+            <button id="btn-entendi">Vamos fazer a Postagem</button>
+        </div>
+    </div>
+
+    <!-- TELA 4: CRIAR POSTAGEM -->
+    <div id="tela-criar" class="screen">
+        <h2>Fazer sua postagem</h2>
+        <input type="file" id="input-foto" accept="image/*" style="display: none;">
+        <button id="btn-selecionar-foto">Selecionar uma foto no seu celular ou computador</button>
+
+        <div class="frame-postagem">
+            <img id="preview-foto" src="" alt="" style="display: none;">
+            <img src="assets/logo.png" alt="Selo" class="selo-frame">
+            <div class="box-mensagem">
+                <textarea id="input-mensagem" maxlength="120" placeholder="Sua mensagem com até 120 letras/caracteres:"></textarea>
+            </div>
+        </div>
+
+        <button id="btn-confirmar-postagem">Confirmar</button>
+    </div>
+
+    <!-- TELA 5: MURAL -->
+    <div id="tela-mural" class="screen">
+        <h2>Mural dos 17 anos do Dia 11</h2>
+        <img src="assets/logo.png" alt="Logo" class="logo-pequena">
+        <div id="grid-mural" class="grid-mural">
+            <!-- Os posts serão inseridos aqui via JS -->
+        </div>
+        <button id="btn-voltar-mural" class="btn-fixo">Encerrar e Voltar ao Login</button>
+    </div>
+
+    <!-- TELA 6: ADMIN (CROCCO) -->
+    <div id="tela-admin" class="screen">
+        <img src="assets/logo.png" alt="Logo" class="logo-pequena">
+        <h1>Painel Admin</h1>
+        <label>Deletar post (digite o número):</label>
+        <input type="number" id="input-deletar-id">
+        <button id="btn-deletar">Deletar</button>
+        <button id="btn-encerrar">Encerrar</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

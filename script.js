@@ -1,73 +1,107 @@
-// Variáveis Globais
+// ==========================================
+// 1. CONFIGURAÇÕES INICIAIS
+// ==========================================
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+// PREENCHA AQUI COM OS SEUS DADOS DO SUPABASE:
+const SUPABASE_URL = "https://rpptynbiouivbrloonhh.supabase.co"; // Sua URL
+const SUPABASE_ANON_KEY = "sb_publishable_nN5UGbd55X8CHcq0HAKzvQ_N_jkKHAr"; // Sua Publishable key
+
+// PREENCHA AQUI COM OS SEUS DADOS DO CLOUDINARY:
+const CLOUDINARY_CLOUD_NAME = "fvjp84ck";
+const CLOUDINARY_UPLOAD_PRESET = "mural_dia11";
+
+// Inicializa o Supabase
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+// ==========================================
+// 2. VARIÁVEIS GLOBAIS E CONTROLE DE TELAS
+// ==========================================
 let usuarioLogado = "";
 let isAdmin = false;
-// Busca os posts salvos no navegador.
-let posts = JSON.parse(localStorage.getItem('posts17AnosDia11')) || [];
+let postsCache = [];
 
-// Mapeamento de todas as telas
 const screens = document.querySelectorAll('.screen');
-
-// Função para trocar de tela
 function showScreen(screenId) {
     screens.forEach(screen => screen.classList.remove('active'));
     document.getElementById(screenId).classList.add('active');
 }
 
 // ==========================================
-// 1. LÓGICA DE LOGIN
+// 3. LÓGICA DE LOGIN
 // ==========================================
 const formLogin = document.getElementById('form-login');
 const inputNome = document.getElementById('input-nome');
 const inputSenha = document.getElementById('input-senha');
+const btnEntrar = document.getElementById('btn-entrar');
 
-formLogin.addEventListener('submit', (e) => {
+formLogin.addEventListener('submit', async (e) => {
     e.preventDefault();
     const nome = inputNome.value.trim();
     const senha = inputSenha.value.trim();
 
-    if (senha === "dia11") {
-        usuarioLogado = nome;
-        isAdmin = false;
-        showScreen('tela-menu');
-    } else if (senha === "Crocco") {
+    if (senha === "Crocco") {
         usuarioLogado = nome;
         isAdmin = true;
         showScreen('tela-admin');
+        return;
+    }
+
+    if (senha === "dia11") {
+        btnEntrar.innerText = "Verificando...";
+        btnEntrar.disabled = true;
+
+        try {
+            // Verifica no Supabase se o nome já foi usado
+            const { data, error } = await supabase
+                .from('posts')
+                .select('autor')
+                .ilike('autor', nome); // 'ilike' ignora maiúsculas/minúsculas
+
+            if (error) throw error;
+
+            if (data.length > 0) {
+                alert("Este nome já realizou uma postagem! Só é permitida uma por usuário.");
+            } else {
+                usuarioLogado = nome;
+                isAdmin = false;
+                showScreen('tela-menu');
+            }
+        } catch (error) {
+            console.error("Erro no login:", error);
+            alert("Erro de conexão. Tente novamente.");
+        } finally {
+            btnEntrar.innerText = "Entrar";
+            btnEntrar.disabled = false;
+        }
     } else {
         alert("Senha incorreta! Tente novamente.");
     }
 });
 
 // ==========================================
-// 2. NAVEGAÇÃO DO MENU
+// 4. NAVEGAÇÃO DO MENU
 // ==========================================
 document.getElementById('btn-nova-postagem').addEventListener('click', () => {
-    const jaPostou = posts.some(post => post.autor.toLowerCase() === usuarioLogado.toLowerCase());
-
-    if (jaPostou) {
-        alert("Você já realizou uma postagem! Só é permitida uma por usuário.");
-    } else {
-        showScreen('tela-regras');
-    }
+    showScreen('tela-regras');
 });
 
-document.getElementById('btn-ver-mural').addEventListener('click', () => {
-    renderizarMural();
+document.getElementById('btn-ver-mural').addEventListener('click', async () => {
     showScreen('tela-mural');
+    await renderizarMural();
 });
 
 document.getElementById('btn-entendi').addEventListener('click', () => {
     showScreen('tela-criar');
 });
 
-// BOTÃO DO MURAL: Agora vai DIRETO para o Login e limpa os campos
 document.getElementById('btn-voltar-mural').addEventListener('click', () => {
     formLogin.reset();
     showScreen('tela-login');
 });
 
 // ==========================================
-// 3. LÓGICA DE CRIAR POSTAGEM
+// 5. CRIAR POSTAGEM E COMPRIMIR FOTO
 // ==========================================
 const inputFoto = document.getElementById('input-foto');
 const previewFoto = document.getElementById('preview-foto');
@@ -82,18 +116,38 @@ inputFoto.addEventListener('change', (e) => {
     if (file) {
         const reader = new FileReader();
         reader.onload = function (event) {
-            base64Image = event.target.result;
-            previewFoto.src = base64Image;
-            previewFoto.style.display = 'block';
+            const img = new Image();
+            img.onload = function () {
+                const canvas = document.createElement('canvas');
+                const MAX_SIZE = 800;
+                let width = img.width;
+                let height = img.height;
+
+                if (width > height) {
+                    if (width > MAX_SIZE) { height *= MAX_SIZE / width; width = MAX_SIZE; }
+                } else {
+                    if (height > MAX_SIZE) { width *= MAX_SIZE / height; height = MAX_SIZE; }
+                }
+
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, width, height);
+
+                base64Image = canvas.toDataURL('image/jpeg', 0.7);
+                previewFoto.src = base64Image;
+                previewFoto.style.display = 'block';
+            };
+            img.src = event.target.result;
         };
         reader.readAsDataURL(file);
     }
 });
 
 // ==========================================
-// 4. CONFIRMAR A POSTAGEM
+// 6. CONFIRMAR POSTAGEM (SUPABASE + CLOUDINARY)
 // ==========================================
-document.getElementById('btn-confirmar-postagem').addEventListener('click', () => {
+document.getElementById('btn-confirmar-postagem').addEventListener('click', async () => {
     const mensagem = document.getElementById('input-mensagem').value.trim();
 
     if (!base64Image) {
@@ -105,73 +159,144 @@ document.getElementById('btn-confirmar-postagem').addEventListener('click', () =
         return;
     }
 
-    const novoPost = {
-        id: Date.now(),
-        autor: usuarioLogado,
-        imagem: base64Image,
-        mensagem: mensagem
-    };
+    const btn = document.getElementById('btn-confirmar-postagem');
+    btn.innerText = "Enviando... Aguarde.";
+    btn.disabled = true;
 
-    posts.push(novoPost);
-    localStorage.setItem('posts17AnosDia11', JSON.stringify(posts));
+    try {
+        // 1. Envia a imagem para o Cloudinary
+        const formData = new FormData();
+        formData.append('file', base64Image);
+        formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
 
-    alert("Sua mensagem foi postada com sucesso.\nFaça login novamente para visualizar o Mural dos 17 anos do Dia 11.");
+        const response = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+            method: 'POST',
+            body: formData
+        });
 
-    formLogin.reset();
-    inputFoto.value = "";
-    previewFoto.style.display = 'none';
-    previewFoto.src = "";
-    base64Image = "";
-    document.getElementById('input-mensagem').value = "";
+        if (!response.ok) throw new Error('Falha no upload da imagem');
 
-    showScreen('tela-login');
+        const data = await response.json();
+        const urlFoto = data.secure_url;
+
+        // 2. Salva os dados no Supabase
+        const { error } = await supabase
+            .from('posts')
+            .insert([
+                {
+                    autor: usuarioLogado,
+                    imagem: urlFoto,
+                    mensagem: mensagem
+                }
+            ]);
+
+        if (error) throw error;
+
+        alert("Sua mensagem foi postada com sucesso.\nFaça login novamente para visualizar o Mural.");
+
+        formLogin.reset();
+        inputFoto.value = "";
+        previewFoto.style.display = 'none';
+        previewFoto.src = "";
+        base64Image = "";
+        document.getElementById('input-mensagem').value = "";
+
+        showScreen('tela-login');
+
+    } catch (error) {
+        console.error("Erro ao postar: ", error);
+        alert("Ocorreu um erro ao enviar sua postagem. Verifique sua internet.");
+    } finally {
+        btn.innerText = "Confirmar";
+        btn.disabled = false;
+    }
 });
 
 // ==========================================
-// 5. RENDERIZAR O MURAL DE POSTAGENS
+// 7. RENDERIZAR O MURAL (BUSCAR DO SUPABASE)
 // ==========================================
-function renderizarMural() {
+async function renderizarMural() {
     const grid = document.getElementById('grid-mural');
-    grid.innerHTML = "";
+    grid.innerHTML = "<p style='grid-column: span 2; text-align: center;'>Carregando mural...</p>";
 
-    if (posts.length === 0) {
-        grid.innerHTML = "<p style='grid-column: span 2; text-align: center;'>Nenhuma postagem ainda.</p>";
-        return;
-    }
+    postsCache = [];
 
-    posts.forEach((post, index) => {
-        const numeroPost = String(index + 1).padStart(3, '0');
-        const card = document.createElement('div');
-        card.className = 'post-card';
+    try {
+        // Busca todos os posts, ordenando do mais antigo para o mais novo
+        const { data, error } = await supabase
+            .from('posts')
+            .select('*')
+            .order('data', { ascending: true });
 
-        // Estrutura do card com as classes corretas
-        card.innerHTML = `
-            <div style="position:relative; width:100%; height:200px; overflow:hidden;">
-                <img src="${post.imagem}" class="foto-post">
-                <img src="assets/logo.png" class="logo-mural">
-                <div class="box-mensagem-mural">
-                    ${post.mensagem}
+        if (error) throw error;
+
+        if (data.length === 0) {
+            grid.innerHTML = "<p style='grid-column: span 2; text-align: center;'>Nenhuma postagem ainda.</p>";
+            return;
+        }
+
+        grid.innerHTML = "";
+        postsCache = data; // Salva na memória para a função de deletar
+
+        postsCache.forEach((post, index) => {
+            const numeroPost = String(index + 1).padStart(3, '0');
+            const card = document.createElement('div');
+            card.className = 'post-card';
+
+            card.innerHTML = `
+                <div style="position:relative; width:100%; height:200px; overflow:hidden;">
+                    <img src="${post.imagem}" class="foto-post" crossorigin="anonymous">
+                    <img src="assets/logo.png" class="logo-mural">
+                    <div class="box-mensagem-mural">
+                        ${post.mensagem}
+                    </div>
                 </div>
-            </div>
-            <div class="post-legenda">Post ${numeroPost} - ${post.autor}</div>
-        `;
-        grid.appendChild(card);
-    });
+                <div class="post-legenda">Post ${numeroPost} - ${post.autor}</div>
+            `;
+            grid.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error("Erro ao carregar mural: ", error);
+        grid.innerHTML = "<p style='grid-column: span 2; text-align: center;'>Erro ao carregar o mural. Tente novamente.</p>";
+    }
 }
 
 // ==========================================
-// 6. LÓGICA DO ADMINISTRADOR
+// 8. LÓGICA DO ADMINISTRADOR (DELETAR)
 // ==========================================
-document.getElementById('btn-deletar').addEventListener('click', () => {
+document.getElementById('btn-deletar').addEventListener('click', async () => {
     const idParaDeletar = document.getElementById('input-deletar-id').value;
     const index = parseInt(idParaDeletar) - 1;
 
-    if (index >= 0 && index < posts.length) {
-        if (confirm(`Tem certeza que deseja deletar o Post ${idParaDeletar} de ${posts[index].autor}?`)) {
-            posts.splice(index, 1);
-            localStorage.setItem('posts17AnosDia11', JSON.stringify(posts));
-            alert("Post deletado com sucesso!");
-            document.getElementById('input-deletar-id').value = "";
+    if (postsCache.length === 0) {
+        alert("Por favor, entre no Mural primeiro para carregar a lista de posts.");
+        return;
+    }
+
+    if (index >= 0 && index < postsCache.length) {
+        const postParaDeletar = postsCache[index];
+
+        if (confirm(`Tem certeza que deseja deletar o Post ${idParaDeletar} de ${postParaDeletar.autor}?`)) {
+            try {
+                // Deleta o post do Supabase pelo ID
+                const { error } = await supabase
+                    .from('posts')
+                    .delete()
+                    .eq('id', postParaDeletar.id);
+
+                if (error) throw error;
+
+                alert("Post deletado do mural com sucesso!");
+                document.getElementById('input-deletar-id').value = "";
+
+                // Recarrega o mural para atualizar a lista
+                await renderizarMural();
+
+            } catch (error) {
+                console.error("Erro ao deletar: ", error);
+                alert("Erro ao deletar o post.");
+            }
         }
     } else {
         alert("Número de post inválido. Verifique o mural.");

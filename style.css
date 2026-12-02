@@ -219,3 +219,14 @@ input {
     position: sticky;
     bottom: 0;
 }
+
+@media (max-width: 768px) {
+    .grid-mural {
+        grid-template-columns: 1fr; /* Força 1 coluna no celular */
+    }
+
+    /* Ajuste opcional para dar mais espaço ao texto no celular */
+    .post-card .box-mensagem-mural {
+        font-size: 0.8rem; /* Aumenta um pouquinho a fonte para ler melhor */
+    }
+}

@@ -11,12 +11,13 @@
     <div id="tela-login" class="screen active">
         <h1>Bem Vindo à Celebração<br>dos 17 anos do Dia 11</h1>
         <img src="assets/logo.png" alt="Logo" class="logo-pequena">
-        <form id="form-login">
+
+        <!-- O onsubmit="return false;" impede que a página recarregue -->
+        <form id="form-login" onsubmit="return false;">
             <label>Seu nome:</label>
             <input type="text" id="input-nome" required>
             <label>Senha:</label>
             <input type="password" id="input-senha" required>
-            <!-- O botão correto fica AQUI DENTRO do form, com o ID -->
             <button type="submit" id="btn-entrar">Entrar</button>
         </form>
     </div>
@@ -87,6 +88,7 @@
         <button id="btn-encerrar">Encerrar</button>
     </div>
 
+    <!-- O type="module" voltou, pois agora vai rodar em ambiente seguro (https) -->
     <script type="module" src="script.js"></script>
 </body>
 </html>

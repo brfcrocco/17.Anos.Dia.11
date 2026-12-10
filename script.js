@@ -3,15 +3,12 @@
 // ==========================================
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-// PREENCHA AQUI COM OS SEUS DADOS DO SUPABASE:
-const SUPABASE_URL = "https://rpptynbiouivbrloonhh.supabase.co"; // Sua URL
-const SUPABASE_ANON_KEY = "sb_publishable_nN5UGbd55X8CHcq0HAKzvQ_N_jkKHAr"; // Sua Publishable key
+const SUPABASE_URL = "https://rpptynbiouivbrloonhh.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_nN5UGbd55X8CHcq0HAKzvQ_N_jkKHAr";
 
-// PREENCHA AQUI COM OS SEUS DADOS DO CLOUDINARY:
 const CLOUDINARY_CLOUD_NAME = "fvjp84ck";
 const CLOUDINARY_UPLOAD_PRESET = "mural_dia11";
 
-// Inicializa o Supabase
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 // ==========================================
@@ -28,14 +25,13 @@ function showScreen(screenId) {
 }
 
 // ==========================================
-// 3. LÓGICA DE LOGIN
+// 3. LÓGICA DE LOGIN (SIMPLIFICADA)
 // ==========================================
 const formLogin = document.getElementById('form-login');
 const inputNome = document.getElementById('input-nome');
 const inputSenha = document.getElementById('input-senha');
-const btnEntrar = document.getElementById('btn-entrar');
 
-formLogin.addEventListener('submit', async (e) => {
+formLogin.addEventListener('submit', (e) => {
     e.preventDefault();
     const nome = inputNome.value.trim();
     const senha = inputSenha.value.trim();
@@ -48,36 +44,45 @@ formLogin.addEventListener('submit', async (e) => {
     }
 
     if (senha === "dia11") {
-        btnEntrar.innerText = "Verificando...";
-        btnEntrar.disabled = true;
+        usuarioLogado = nome;
+        isAdmin = false;
 
-        try {
-            // Verifica no Supabase se o nome já foi usado
-            const { data, error } = await supabase
-                .from('posts')
-                .select('autor')
-                .ilike('autor', nome); // 'ilike' ignora maiúsculas/minúsculas
+        // Entra no menu IMEDIATAMENTE
+        showScreen('tela-menu');
 
-            if (error) throw error;
-
-            if (data.length > 0) {
-                alert("Este nome já realizou uma postagem! Só é permitida uma por usuário.");
-            } else {
-                usuarioLogado = nome;
-                isAdmin = false;
-                showScreen('tela-menu');
-            }
-        } catch (error) {
-            console.error("Erro no login:", error);
-            alert("Erro de conexão. Tente novamente.");
-        } finally {
-            btnEntrar.innerText = "Entrar";
-            btnEntrar.disabled = false;
-        }
+        // Verifica em background se já postou para bloquear a opção
+        verificarStatusUsuario(nome);
     } else {
         alert("Senha incorreta! Tente novamente.");
     }
 });
+
+// Função para verificar no banco e atualizar o botão do menu
+async function verificarStatusUsuario(nome) {
+    const btnNovaPostagem = document.getElementById('btn-nova-postagem');
+    if (!btnNovaPostagem) return;
+
+    // Reseta o botão para o estado padrão (habilitado) para evitar bugs em logins consecutivos
+    btnNovaPostagem.disabled = false;
+    btnNovaPostagem.innerText = "Fazer uma nova Postagem";
+
+    try {
+        const { data, error } = await supabase
+            .from('posts')
+            .select('autor')
+            .ilike('autor', nome); // 'ilike' ignora maiúsculas/minúsculas
+
+        if (error) throw error;
+
+        if (data && data.length > 0) {
+            // Se já postou, bloqueia o botão e muda o texto
+            btnNovaPostagem.disabled = true;
+            btnNovaPostagem.innerText = "Você já realizou sua postagem";
+        }
+    } catch (error) {
+        console.error("Erro ao verificar postagem:", error);
+    }
+}
 
 // ==========================================
 // 4. NAVEGAÇÃO DO MENU
@@ -222,7 +227,6 @@ async function renderizarMural() {
     postsCache = [];
 
     try {
-        // Busca todos os posts, ordenando do mais antigo para o mais novo
         const { data, error } = await supabase
             .from('posts')
             .select('*')
@@ -236,7 +240,7 @@ async function renderizarMural() {
         }
 
         grid.innerHTML = "";
-        postsCache = data; // Salva na memória para a função de deletar
+        postsCache = data;
 
         postsCache.forEach((post, index) => {
             const numeroPost = String(index + 1).padStart(3, '0');
@@ -279,7 +283,6 @@ document.getElementById('btn-deletar').addEventListener('click', async () => {
 
         if (confirm(`Tem certeza que deseja deletar o Post ${idParaDeletar} de ${postParaDeletar.autor}?`)) {
             try {
-                // Deleta o post do Supabase pelo ID
                 const { error } = await supabase
                     .from('posts')
                     .delete()
@@ -290,7 +293,6 @@ document.getElementById('btn-deletar').addEventListener('click', async () => {
                 alert("Post deletado do mural com sucesso!");
                 document.getElementById('input-deletar-id').value = "";
 
-                // Recarrega o mural para atualizar a lista
                 await renderizarMural();
 
             } catch (error) {

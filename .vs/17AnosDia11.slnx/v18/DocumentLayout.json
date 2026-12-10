@@ -7,12 +7,12 @@
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:style.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\!CroccoSitu\\2 Projetos\\1 Android\\C#\\17AnosDia11\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\!CroccoSitu\\2 Projetos\\1 Android\\C#\\17AnosDia11\\script.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:script.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\!CroccoSitu\\2 Projetos\\1 Android\\C#\\17AnosDia11\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\!CroccoSitu\\2 Projetos\\1 Android\\C#\\17AnosDia11\\17AnosDia11.esproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
@@ -46,19 +46,21 @@
               "RelativeToolTip": "17AnosDia11.esproj",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-11-29T21:28:58.281Z"
+              "WhenOpened": "2026-11-29T21:28:58.281Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 1,
               "Title": "script.js",
               "DocumentMoniker": "E:\\!CroccoSitu\\2 Projetos\\1 Android\\C#\\17AnosDia11\\script.js",
               "RelativeDocumentMoniker": "script.js",
               "ToolTip": "E:\\!CroccoSitu\\2 Projetos\\1 Android\\C#\\17AnosDia11\\script.js",
               "RelativeToolTip": "script.js",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAADUBAAADAAAAAAAAAA==",
+              "ViewState": "AgIAAAYBAAAAAAAAAADwvzcBAAADAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-11-29T21:29:37.232Z"
+              "WhenOpened": "2026-11-29T21:29:37.232Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -68,20 +70,20 @@
               "RelativeDocumentMoniker": "style.css",
               "ToolTip": "E:\\!CroccoSitu\\2 Projetos\\1 Android\\C#\\17AnosDia11\\style.css",
               "RelativeToolTip": "style.css",
-              "ViewState": "AgIAAMMAAAAAAAAAAAAiwOEAAAAFAAAAAAAAAA==",
+              "ViewState": "AgIAAL8AAAAAAAAAAAAgwPIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
               "WhenOpened": "2026-11-29T21:28:35.701Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "index.html",
               "DocumentMoniker": "E:\\!CroccoSitu\\2 Projetos\\1 Android\\C#\\17AnosDia11\\index.html",
               "RelativeDocumentMoniker": "index.html",
               "ToolTip": "E:\\!CroccoSitu\\2 Projetos\\1 Android\\C#\\17AnosDia11\\index.html",
               "RelativeToolTip": "index.html",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAACoAAAAAAAAAAAAgwF0AAAAHAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
               "WhenOpened": "2026-11-29T21:27:49.429Z",
               "EditorCaption": ""
